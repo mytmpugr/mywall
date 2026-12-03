@@ -109,6 +109,29 @@ nav button .ic{transition:transform .4s var(--ease)}nav button.on .ic{transform:
 .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .qchip{max-width:100%;height:40px;padding:0 14px;border-radius:9999px;border:1px solid var(--bd2);background:var(--card2);color:var(--tx);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:border-color .25s,color .25s,transform .3s var(--ease)}
 .qchip:active{border-color:var(--gold);color:var(--ac);transform:scale(.96)}
+.cl{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:10px;background:var(--am);box-shadow:0 0 0 3px rgba(245,158,11,.16);vertical-align:middle;transition:background .4s}
+.cl.on{background:var(--gr);box-shadow:0 0 0 3px rgba(16,185,129,.2);animation:pulse 2.4s infinite}
+.cll{margin-left:6px;font-size:9.5px;letter-spacing:.14em;color:var(--mu);text-transform:uppercase;font-weight:600}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+#wv{display:none}
+.wf{container-type:inline-size;width:198px;height:242px;overflow-y:auto;overflow-x:hidden;background:#000;color:#fff;border:6px solid #1c1c1e;border-radius:48px;padding:16px 12px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1px #3a3a3c,0 30px 60px -20px rgba(0,0,0,.9);scrollbar-width:none}
+.wf::-webkit-scrollbar{display:none}
+.wh{display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:.2em;font-weight:700;color:#C8A96A}
+.wn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.wn .big{font-size:26px;font-size:clamp(20px,13cqw,32px);margin:0;color:#fff;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.wc{font-size:10px;color:#8E8E93;letter-spacing:.1em}
+.wb{display:flex;align-items:center;gap:8px;font-size:11px;color:#8E8E93}
+.wd{background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.55);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.wd b{color:#FF6B6B;font-size:13px}.wd>span{font-size:12px;color:#fff}
+.wp{all:unset;box-sizing:border-box;margin-top:8px;height:44px;border-radius:14px;background:#EF4444;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.wg{display:flex;flex-direction:column;gap:6px}.wg .row{font-size:10px;letter-spacing:.14em;color:#C8A96A;font-weight:700}.wg .row b{color:#fff;font-size:15px;letter-spacing:0}.wg .small{color:#8E8E93}
+.wbar{height:14px;margin:0!important;background:#2C2C2E}
+.wt{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:14px;background:#111}.wt>span{font-size:9.5px;letter-spacing:.14em;color:#8E8E93;font-weight:700}.wt b{font-size:14px;color:#fff;overflow-wrap:anywhere}.wt small{font-size:10px;color:#8E8E93}
+.we{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;border-radius:24px;background:#1C1C1E;color:#C8A96A;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700}
+.wx{display:none}
+html.wpv #wv{display:flex;position:fixed;inset:0;z-index:60;background:#050505;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+html.wpv .wx{display:flex;height:44px;padding:0 20px;align-items:center;border-radius:12px;border:1px solid #3a3a3c;background:#111;color:#C8A96A;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+@media(max-width:260px){html,body{background:#000!important;padding:0!important}header,main,nav,#sh{display:none!important}#wv{display:block;min-height:100vh}.wf{width:100%;height:auto;min-height:100vh;border:0;border-radius:0;box-shadow:none;overflow:visible;padding:14px 12px 20px}#ts{bottom:10px;font-size:11px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{@page{size:A4;margin:16mm}
 html[data-theme]{--bg:#fff;--card:#fff;--card2:#f3f4f6;--in:#fff;--tx:#111;--mu:#555;--bd:#d4d4d8;--bd2:#d4d4d8;--ac:#7a5f24;--gold:#7a5f24;--gr:#047857;--rd:#b91c1c;--am:#92400e;--sh:none;--hl:none}
@@ -120,14 +143,14 @@ header,nav,main,#ts,.noprint{display:none!important}
 </style>
 </head>
 <body>
-<header><div><div class="eyebrow">PRIVATE WEALTH</div><h1 id="ttl"></h1></div><div style="display:flex;align-items:center"><button class="ib" data-act="theme" aria-label="Tema: koyu / açık" title="Tema" id="thm"></button><button class="ib" data-act="eye" aria-label="Gizlilik modu" id="eye"></button></div></header>
+<header><div><div class="eyebrow" id="cl-w" data-act="nav" data-id="set" style="cursor:pointer">PRIVATE WEALTH<i id="cl" class="cl"></i><span id="cll" class="cll"></span></div><h1 id="ttl"></h1></div><div style="display:flex;align-items:center"><button class="ib" data-act="theme" aria-label="Tema: koyu / açık" title="Tema" id="thm"></button><button class="ib" data-act="eye" aria-label="Gizlilik modu" id="eye"></button></div></header>
 <main id="app"></main>
 <nav id="nv"></nav>
-<div id="sh"></div><div id="ts"></div>
+<div id="sh"></div><div id="ts"></div><div id="wv"></div>
 
 <script>
 const K='wealth_v1',$=s=>document.querySelector(s),SYM={TRY:'₺',USD:'$',EUR:'€'};
-const def=()=>({acc:[],debts:[],paid:[],rates:{USD:40,EUR:46,ts:0,src:'varsayılan'},goal:{amt:1000000,cur:'TRY'},cur:'TRY',theme:'dark',hide:false,infl:{m:0,y:0},living:0,sim:{s:10000,r:1.5},cards:[],runT12:false});
+const def=()=>({acc:[],debts:[],paid:[],rates:{USD:40,EUR:46,ts:0,src:'varsayılan'},goal:{amt:1000000,cur:'TRY'},cur:'TRY',theme:'dark',hide:false,infl:{m:0,y:0},living:0,sim:{s:10000,r:1.5},cards:[],runT12:false,sync:{key:'',on:false,asked:false},upd:0});
 const uid=()=>Math.random().toString(36).slice(2,9);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ymd(new Date());
@@ -136,13 +159,70 @@ function addMonth(s){const[y,m,d]=s.split('-').map(Number);return ymd(new Date(y
 const fd=s=>new Date(s+'T00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
 const fdt=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'2-digit'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function norm(o){const d=Object.assign(def(),o);d.rates=Object.assign(def().rates,o.rates||{});d.infl=Object.assign({m:0,y:0},o.infl||{});d.sim=Object.assign({s:10000,r:1.5},o.sim||{});d.living=+d.living||0;d.runT12=!!d.runT12;if(!Array.isArray(d.cards))d.cards=[];d.cards=d.cards.filter(c=>c&&c.name).map(c=>({id:c.id||uid(),name:String(c.name),cut:Math.min(31,Math.max(1,parseInt(c.cut)||1))}));
+function norm(o){const d=Object.assign(def(),o);d.rates=Object.assign(def().rates,o.rates||{});d.infl=Object.assign({m:0,y:0},o.infl||{});d.sim=Object.assign({s:10000,r:1.5},o.sim||{});d.living=+d.living||0;d.runT12=!!d.runT12;d.sync=Object.assign({key:'',on:false,asked:false},o.sync||{});d.upd=+d.upd||0;if(!Array.isArray(d.cards))d.cards=[];d.cards=d.cards.filter(c=>c&&c.name).map(c=>({id:c.id||uid(),name:String(c.name),cut:Math.min(31,Math.max(1,parseInt(c.cut)||1))}));
  if(!(d.rates.USD>0))d.rates.USD=40;if(!(d.rates.EUR>0))d.rates.EUR=46;
  ['acc','debts','paid'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
  d.acc.forEach(a=>{a.id=a.id||uid();a.bal=+a.bal||0;a.kind=a.kind==='unit'?'unit':'cash';a.tier=[1,2,3].includes(+a.tier)?+a.tier:2;if(a.kind==='unit'){a.qty=+a.qty||0;a.price=+a.price||0}if(!Array.isArray(a.hist)||!a.hist.length)a.hist=[{t:Date.now(),v:a.bal}];a.hist.sort((x,y)=>x.t-y.t);const m=new Map();a.hist.forEach(h=>m.set(ymd(new Date(h.t)),h));a.hist=[...m.values()]});
  d.debts.forEach(x=>{x.id=x.id||uid();x.amt=+x.amt||0;x.rec=['monthly','inst'].includes(x.rec)?x.rec:'once';if(x.rec==='inst'){x.n=Math.max(1,parseInt(x.n)||1);x.left=Math.min(x.n,Math.max(1,parseInt(x.left)||x.n))}});return d}
 function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&typeof d==='object')return norm(d)}catch(e){}return def()}
 let S=load(),view='dash',tab='up',charts=[];
+/* ---- Firebase canlı senkronizasyon ---- */
+const FBCFG={apiKey:"AIzaSyCPCpWBInknqbV--jVJABH2Pvug7GmBpjk",authDomain:"mywall-test-9cdc6.firebaseapp.com",projectId:"mywall-test-9cdc6",storageBucket:"mywall-test-9cdc6.firebasestorage.app",messagingSenderId:"816615704418",appId:"1:816615704418:web:6be49371ce93336e534e3b",databaseURL:"https://mywall-test-9cdc6-default-rtdb.firebaseio.com"};
+const FBU='https://www.gstatic.com/firebasejs/13.4.0/';
+const SYNCK=['acc','debts','paid','rates','goal','infl','living','cards','runT12'];
+const syncPay=()=>{const o={};SYNCK.forEach(k=>o[k]=S[k]);return o};
+const CL={ask:false,conn:false,ready:false,slow:false,err:'',unsubs:[],ref:null,fb:null,db:null,t:0,to:0,tk:0,pending:null,lastJ:null};
+CL.lastJ=JSON.stringify(syncPay());
+const cleanKey=k=>String(k||'').trim().replace(/[.#$\[\]\/\s]+/g,'-').slice(0,64);
+const genKey=()=>{const a=new Uint8Array(14);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<14;i++)a[i]=Math.random()*256;return 'kasa-'+Array.from(a,b=>(b%36).toString(36)).join('')};
+function cloudState(){if(!S.sync.on)return'off';if(CL.err==='sdk'||navigator.onLine===false)return'offline';if(CL.err)return'err';if(CL.conn&&CL.ready)return'live';return CL.slow?'offline':'connecting'}
+const ST_TXT={live:['Canlı','Canlı Senkronize','on'],off:['Yerel','Yerel Mod (bulut kapalı)','off'],offline:['Çevrimdışı','Çevrimdışı / Yerel Mod: veriler bu cihazda saklanıyor','off'],connecting:['Bağlanıyor','Bağlanıyor…','off'],err:['Hata','Bulut hatası: erişim reddedildi','off']};
+function stat(){const m=ST_TXT[cloudState()],e=$('#cl');if(e){e.className='cl '+m[2];$('#cll').textContent=m[0];$('#cl-w').title=m[1]}const t=$('#sst');if(t)t.textContent=m[1]+(CL.err&&CL.err!=='sdk'?' ('+CL.err+')':'');renderWatch()}
+async function loadFB(){if(window.__fbMock)return window.__fbMock;const[a,d]=await Promise.all([import(FBU+'firebase-app.js'),import(FBU+'firebase-database.js')]);return{...a,...d}}
+function cloudStop(){CL.unsubs.forEach(u=>{try{u()}catch(e){}});CL.unsubs=[];CL.ref=null;CL.ready=false;CL.conn=false;CL.slow=false;clearTimeout(CL.to)}
+async function cloudStart(){cloudStop();CL.err='';const tk=++CL.tk,key=S.sync.key;
+ if(!S.sync.on||!key){stat();return}
+ stat();
+ try{if(!CL.fb)CL.fb=await loadFB();const f=CL.fb;if(!CL.db)CL.db=f.getDatabase(f.getApps().length?f.getApp():f.initializeApp(FBCFG));
+  if(tk!==CL.tk)return;
+  CL.ref=f.ref(CL.db,'users/'+key+'/wealthData');
+  CL.to=setTimeout(()=>{if(!CL.conn){CL.slow=true;stat()}},8000);
+  CL.unsubs.push(f.onValue(f.ref(CL.db,'.info/connected'),x=>{CL.conn=!!x.val();if(CL.conn)CL.slow=false;stat()}));
+  CL.unsubs.push(f.onValue(CL.ref,onRemote,e=>{CL.err=(e&&e.code)||'read';stat();toast('Bulut erişimi reddedildi. Firebase kurallarını kontrol et.')}))}
+ catch(e){CL.err='sdk';stat()}}
+function doPush(){CL.t=0;if(!CL.ref||!CL.fb)return;const o=JSON.parse(JSON.stringify(syncPay()));o.upd=S.upd;
+ CL.fb.set(CL.ref,o).then(()=>{if(CL.err!=='sdk')CL.err='';stat()}).catch(e=>{CL.err=(e&&e.code)||'write';stat();toast('Buluta yazılamadı: '+CL.err)})}
+function cloudPush(){clearTimeout(CL.t);CL.t=setTimeout(doPush,350)}
+function renderSoon(){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){clearTimeout(renderSoon.t);renderSoon.t=setTimeout(renderSoon,1200)}else render()}
+function applyRemote(r){try{localStorage.setItem(K+'_prev',JSON.stringify(S))}catch(e){}
+ const keep={theme:S.theme,hide:S.hide,cur:S.cur,sync:S.sync,sim:S.sim};S=norm({...r,...keep,upd:r.upd});CL.lastJ=JSON.stringify(syncPay());save();renderSoon()}
+function onRemote(snap){const r=snap.val();CL.ready=true;
+ if($('#sh').classList.contains('on')&&!CL.ask){CL.pending=r;stat();return}
+ const has=!!(r&&r.upd),local=S.acc.length||S.debts.length||S.cards.length||S.paid.length;
+ if(!has){if(!S.upd)S.upd=Date.now();doPush();stat();return}
+ if(CL.ask){CL.ask=false;if(local&&r.upd!==S.upd&&!confirm('Bu kodla bulutta kayıtlı veri bulundu.\n\nTamam: buluttaki veriyi bu cihaza al (mevcut veri yedeklenir)\nİptal: bu cihazdaki veriyle bulutun üzerine yaz')){S.upd=Math.max(Date.now(),r.upd+1);doPush();stat();return}}
+ if(r.upd===S.upd){stat();return}
+ if(r.upd>(S.upd||0))applyRemote(r);else doPush();
+ stat()}
+function syncApply(raw){const k=cleanKey(raw);if(k.length<6)return toast('Kod en az 6 karakter olmalı (16+ önerilir)');
+ S.sync={key:k,on:true,asked:true};CL.ask=true;save();closeSheet();cloudStart();if(view==='set')render();toast(k.length<16?'Bulut açıldı. Kod kısa: en az 16 karakter önerilir':'Bulut senkronizasyonu açıldı')}
+function syncSheet(){const k=S.sync.key||genKey();
+ sheet(`<h3 style="margin-bottom:6px">Bulut Senkronizasyonu</h3><p class="small" style="margin-bottom:16px">Verilerini Firebase Realtime Database üzerinden cihazların (telefon, bilgisayar, Apple Watch) arasında canlı eşitleyebilirsin. Veriler bu kod altında saklanır. Kodu bilen herkes erişebilir; bu yüzden uzun ve tahmin edilemez tut, kimseyle paylaşma. İstersen yalnızca bu cihazda kalabilirsin.</p><label>Senkronizasyon Kodu (Sync Key)<input id="sk2" type="text" value="${esc(k)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" data-act="syncGo">${ic('cloud')}Bulutu Etkinleştir</button><button class="btn ghost" data-act="syncSkip">${ic('x')}Şimdilik Yerel Kal</button>`)}
+
+/* ---- Apple Watch modu ---- */
+const wOn=()=>document.documentElement.classList.contains('wpv')||!!(window.matchMedia&&matchMedia('(max-width:260px)').matches);
+function renderWatch(){const v=$('#wv');if(!v)return;const on=wOn();v.innerHTML=on?vWatch():'';if(on)setTimeout(()=>v.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w),50)}
+function vWatch(){const N=assets()-debtTot(),x=tot(1),t=today(),due=S.debts.filter(d=>d.due===t),G=S.goal,gv=goalNet(),gp=G.amt>0?Math.min(100,Math.max(0,gv/G.amt*100)):0;
+ const bc=S.cards.map(c=>({c,...cardInfo(c)})).sort((a,b)=>b.dd-a.dd)[0],d0=due[0];
+ return `<div class="wf"><div class="wh"><span>NET SERVET</span><i class="cl ${cloudState()==='live'?'on':''}"></i></div>
+ <button class="wn" data-act="wcur" aria-label="Para birimini değiştir"><span class="big num">${money(N,S.cur,0)}</span><span class="wc">${SYM[S.cur]} ${S.cur} · dokun</span></button>
+ <div class="wb">${badge(x.p)}<span>bugün</span></div>
+ ${d0?`<div class="wd"><b>${esc(d0.title)}</b><span>${money(d0.amt,d0.cur,0)}${due.length>1?' · +'+(due.length-1)+' ödeme':''}</span><button class="wp" data-act="wpay" data-id="${d0.id}">${ic('check',18)}Ödendi</button></div>`:''}
+ <div class="wg"><div class="row"><span>HEDEF</span><b>${H('%'+gp.toFixed(0))}</b></div><div class="bar wbar"><i data-w="${gp}%"></i></div><span class="small">Kalan ${money(Math.max(0,G.amt-gv),G.cur,0)}</span></div>
+ <div class="wt"><span>LİKİT NAKİT · TIER 1</span><b>${money(tiers()[0],S.cur,0)}</b></div>
+ <div class="wt"><span>BUGÜNÜN KARTI</span><b>${bc?esc(bc.c.name):'—'}</b>${bc?`<small>Ödemesi ${bc.dd} gün sonra</small>`:''}</div>
+ <button class="we" data-act="eye" aria-label="Gizlilik modu">${ic(S.hide?'eye-off':'eye',22)}${S.hide?'Rakamları Göster':'Rakamları Gizle'}</button></div><button class="wx" data-act="wexit">Önizlemeden Çık</button>`}
+
 const IC={
 'layout-dashboard':'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
 'wallet':'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
@@ -174,11 +254,13 @@ const IC={
 'activity':'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
 'card':'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
 'file':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
-'printer':'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>'
+'printer':'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+'cloud':'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+'watch':'<circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.64h2.72a2 2 0 0 0 2-1.64l.8-4"/>'
 };
 const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
 
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Kayıt başarısız: tarayıcı depolaması dolu veya kapalı')}}
+function save(){const j=JSON.stringify(syncPay());if(j!==CL.lastJ){CL.lastJ=j;S.upd=Math.max(Date.now(),(S.upd||0)+1);if(S.sync.on)cloudPush()}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Kayıt başarısız: tarayıcı depolaması dolu veya kapalı')}}
 function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)}
 
 /* ---- hesaplamalar ---- */
@@ -257,6 +339,8 @@ function vSet(){const r=S.rates;
  <button class="btn" data-act="saveRates">${ic('save')}Kurları Kaydet</button><button class="btn ghost" data-act="fetchRates">${ic('refresh')}İnternetten Güncelle</button></div>
  <div class="card"><b class="ct">${ic('target')}Finansal Hedef</b><p class="small" style="margin-top:4px">İlerleme, net durum (varlık − borç) üzerinden hesaplanır.</p><label style="margin-top:12px">Hedef Tutar<input id="gA" type="number" step="any" inputmode="decimal" value="${S.goal.amt}"></label><label>Para Birimi<select id="gC">${['TRY','USD','EUR'].map(c=>`<option ${S.goal.cur===c?'selected':''}>${c}</option>`).join('')}</select></label><button class="btn" data-act="saveGoal">${ic('save')}Hedefi Kaydet</button></div>
  <div class="card"><b class="ct">${ic('trend')}Enflasyon & Yaşam Gideri</b><p class="small" style="margin:4px 0 12px">Reel (enflasyon arındırılmış) değişim ve nakit ömrü hesabında kullanılır. Birini girmen yeterli, diğeri otomatik türetilir.</p><label>Beklenen Aylık Enflasyon (%)<input id="iM" type="number" step="any" inputmode="decimal" value="${S.infl.m||''}"></label><label>Beklenen Yıllık Enflasyon (%)<input id="iY" type="number" step="any" inputmode="decimal" value="${S.infl.y||''}"></label><label>Aylık Temel Yaşam Gideri (₺). Boşsa aylık ve taksitli ödemeler baz alınır<input id="lv" type="number" step="any" inputmode="decimal" value="${S.living||''}"></label><button class="btn" data-act="saveMacro">${ic('save')}Kaydet</button></div>
+ <div class="card"><b class="ct">${ic('cloud')}Bulut Senkronizasyonu</b><p class="small" style="margin:4px 0 14px" id="sst"></p><label>Bulut Senkronizasyon Kodu (Sync Key)<input id="sk" type="${S.hide?'password':'text'}" value="${esc(S.sync.key)}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="en az 16 karakter önerilir"></label><button class="btn" data-act="syncSave">${ic('check')}Kaydet ve Bağlan</button><button class="btn ghost" data-act="syncGen">${ic('refresh')}Rastgele Kod Üret</button>${S.sync.on?`<button class="btn ghost" data-act="syncOff">${ic('x')}Senkronizasyonu Kapat</button>`:''}<p class="small" style="margin-top:14px">Veriler Firebase’de users/{kod}/wealthData yolunda saklanır. Kodu bilen herkes verilere erişebilir. Diğer cihazda aynı kodu gir veya sayfa adresinin sonuna ?sync=KODUN ekle. Tema ve gizlilik seçimi cihaza özeldir, eşitlenmez.</p></div>
+ <div class="card"><b class="ct">${ic('watch')}Apple Watch Modu</b><p class="small" style="margin:4px 0 6px">Ekran genişliği 260 px altına inince tam siyah, tek sütunlu Watch arayüzü otomatik açılır. Burada önizleyebilirsin.</p><button class="btn ghost" data-act="wprev">${ic('watch')}Watch Görünümünü Önizle</button></div>
  <div class="card"><b class="ct">${ic('shield')}Yedekleme</b><button class="btn" data-act="exp">${ic('download')}Verileri Dışa Aktar (JSON İndir)</button><label class="btn ghost" style="cursor:pointer;margin-bottom:0;color:var(--tx);font-size:15px">${ic('upload')}Verileri İçe Aktar (JSON Yükle)<input id="imp" type="file" accept=".json,application/json" hidden></label><button class="btn ghost" data-act="sample">${ic('sparkles')}Örnek Veri Yükle</button><button class="btn del" data-act="clear">${ic('trash')}Tüm Verileri Sil</button></div>
  <div class="card"><b class="ct">${ic('code')}Tüm Ham Veri</b><p class="small" style="margin:4px 0 10px">Veritabanının tamamı JSON olarak burada. Düzenleyip uygulayabilirsin.</p><textarea id="raw" spellcheck="false">${esc(JSON.stringify(S,null,2))}</textarea><button class="btn" data-act="applyRaw">${ic('check')}Değişiklikleri Uygula</button></div>`}
 
@@ -266,7 +350,7 @@ $('#nv').innerHTML=[['dash','layout-dashboard','Özet'],['acc','wallet','Varlık
 function render(){
  document.documentElement.dataset.theme=S.theme;charts.forEach(c=>c.destroy());charts=[];
  $('#app').innerHTML=({dash:vDash,acc:vAcc,debt:vDebt,risk:vRisk,set:vSet})[view]();
- $('#ttl').textContent=TT[view];
+ $('#ttl').textContent=TT[view];stat();
  const ap=$('#app');if(render.v!==view){ap.classList.remove('in');void ap.offsetWidth;ap.classList.add('in');clearTimeout(render.t);render.t=setTimeout(()=>ap.classList.remove('in'),1000);render.v=view}
  document.querySelector('meta[name=theme-color]').content=S.theme==='dark'?'#090C10':'#F8FAFC';
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===view));
@@ -360,7 +444,7 @@ const acPick=i=>AC.items[i]&&acInsert(AC.items[i].n);
 
 /* ---- sheet / formlar ---- */
 function sheet(h){$('#sh').innerHTML='<div class="sp">'+h+'</div>';$('#sh').classList.add('on')}
-function closeSheet(){$('#sh').classList.remove('on')}
+function closeSheet(){$('#sh').classList.remove('on');if(CL.pending){const r=CL.pending;CL.pending=null;onRemote({val:()=>r})}}
 const opts=(sel,dis)=>['TRY','USD','EUR'].map(c=>`<option ${sel===c?'selected':''}>${c}</option>`).join('');
 function accSheet(id){const a=id&&S.acc.find(x=>x.id===id),u=a&&a.kind==='unit',NI='type="number" step="any" inputmode="decimal"';
  sheet(`<h3 style="margin-bottom:16px">${a?'Hesabı Güncelle':'Yeni Hesap'}</h3><form id="f"><label>Hesap Adı<input name="name" required value="${a?esc(a.name):''}" placeholder="Örn: Garanti Vadesiz, Gram Altın"></label><label>Varlık Tipi<select name="kind" id="kd" ${a?'disabled':''}><option value="cash">Nakit / Mevduat</option><option value="unit" ${u?'selected':''}>Birim Bazlı (Altın, Fon, Hisse)</option></select></label><label>Para Birimi<select name="cur" ${a?'disabled':''}>${opts(a?a.cur:'TRY')}</select></label><label>Likidite Kademesi<select name="tier" id="tr">${[1,2,3].map(i=>`<option value="${i}" ${(a?a.tier:2)===i?'selected':''}>${TN[i]}</option>`).join('')}</select></label><div id="gc"><label>Güncel Bakiye<input name="bal" ${NI} value="${a&&!u?a.bal:''}"></label></div><div id="gu"><label>Miktar / Adet<input name="qty" ${NI} value="${u?a.qty:''}" placeholder="Örn: 24.5"></label><label>Güncel Birim Fiyatı<input name="price" ${NI} value="${u?a.price:''}" placeholder="Örn: 3150"></label><label>Birim Adı (isteğe bağlı)<input name="unit" value="${u?esc(a.unit||''):''}" placeholder="gr, adet, pay"></label><p class="small" style="margin:-4px 0 12px">Bakiye = miktar × birim fiyatı olarak otomatik hesaplanır.</p></div>${a?'<p class="small" style="margin:-4px 0 4px">Aynı gün birden fazla güncelleme yaparsan günün son değeri saklanır.</p>':''}<button class="btn" type="submit">${ic('check')}Kaydet</button>${a?`<button class="btn del" type="button" id="del">${ic('trash')}Hesabı Sil</button>`:''}<button class="btn ghost" type="button" data-act="close">${ic('x')}Vazgeç</button></form>`
@@ -415,17 +499,17 @@ async function getRates(manual){const c=new AbortController(),to=setTimeout(()=>
  try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:c.signal}),j=await r.json();if(j.result!=='success')throw 0;
   const u=j.rates.TRY,e=u/j.rates.EUR;if(!(u>0&&e>0))throw 0;setRates(u,e,'ExchangeRate-API');if(manual||view!=='set')render();if(manual)toast('Kurlar güncellendi')}
  catch(x){if(manual)toast('Kur alınamadı. Kayıtlı veya elle girilen kurlar kullanılıyor.')}finally{clearTimeout(to)}}
-function applyData(o){if(!o||!Array.isArray(o.acc))throw 0;S=norm(o);save();render()}
+function applyData(o){if(!o||!Array.isArray(o.acc))throw 0;const sy=S.sync;S=norm(o);S.sync=sy;CL.lastJ=null;save();render()}
 const act={
  nav:id=>{view=id;render();scrollTo(0,0)},cur:id=>{S.cur=id;save();render()},
  eye:()=>{S.hide=!S.hide;save();render()},theme:()=>{S.theme=S.theme==='dark'?'light':'dark';save();render()},
  pay,sample,close:closeSheet,tab:id=>{tab=id;render()},
  addAcc:()=>accSheet(),editAcc:id=>accSheet(id),addDebt:()=>debtSheet(),editDebt:id=>debtSheet(id),
- fetchRates:()=>getRates(true),prices:priceSheet,qchip:id=>{const a=S.acc.find(x=>x.id===id);if(a)acInsert(a.name,true)},addCard:()=>cardSheet(),editCard:id=>cardSheet(id),stReset:()=>{ST={fx:0,mk:0,sh:0};render()},report:reportSheet,print:()=>window.print(),saveMacro:()=>{const g=i=>Math.max(0,parseFloat($(i).value)||0);S.infl={m:g('#iM'),y:g('#iY')};S.living=g('#lv');save();toast('Kaydedildi')},
+ fetchRates:()=>getRates(true),prices:priceSheet,syncGo:()=>syncApply($('#sk2').value),syncSave:()=>syncApply($('#sk').value),syncSkip:()=>{S.sync.asked=true;save();closeSheet();stat()},syncGen:()=>{const e=$('#sk');if(e)e.value=genKey()},syncOff:()=>{S.sync.on=false;cloudStop();save();stat();render();toast('Senkronizasyon kapatıldı. Yerel modda devam ediliyor.')},wcur:()=>{const o=['TRY','USD','EUR'];S.cur=o[(o.indexOf(S.cur)+1)%3];save();render()},wpay:id=>pay(id),wprev:()=>{document.documentElement.classList.add('wpv');render()},wexit:()=>{document.documentElement.classList.remove('wpv');render()},qchip:id=>{const a=S.acc.find(x=>x.id===id);if(a)acInsert(a.name,true)},addCard:()=>cardSheet(),editCard:id=>cardSheet(id),stReset:()=>{ST={fx:0,mk:0,sh:0};render()},report:reportSheet,print:()=>window.print(),saveMacro:()=>{const g=i=>Math.max(0,parseFloat($(i).value)||0);S.infl={m:g('#iM'),y:g('#iY')};S.living=g('#lv');save();toast('Kaydedildi')},
  saveRates:()=>{const u=parseFloat($('#rU').value),e=parseFloat($('#rE').value);if(!(u>0&&e>0))return toast('Geçerli bir kur gir');setRates(u,e,'elle girildi');toast('Kurlar kaydedildi')},
  saveGoal:()=>{const a=parseFloat($('#gA').value);if(!(a>0))return toast('Geçerli bir hedef tutar gir');S.goal={amt:a,cur:$('#gC').value};save();toast('Hedef kaydedildi')},
  exp:()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='varlik-yedek-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast('Yedek indirildi')},
- clear:()=>{if(confirm('Tüm hesaplar, ödemeler ve geçmiş kalıcı olarak silinsin mi? Önce yedek almanı öneririz.')){S=def();save();render();toast('Tüm veriler silindi')}},
+ clear:()=>{if(confirm('Tüm hesaplar, ödemeler ve geçmiş kalıcı olarak silinsin mi? Bulut senkronizasyonu açıksa diğer cihazlardaki veriler de silinir. Önce yedek almanı öneririz.')){const sy=S.sync;S=def();S.sync=sy;CL.lastJ=null;save();render();toast('Tüm veriler silindi')}},
  applyRaw:()=>{try{applyData(JSON.parse($('#raw').value));toast('Veri güncellendi')}catch(e){toast('Geçersiz JSON: biçimi kontrol et')}}
 };
 document.addEventListener('click',e=>{if(e.target.id==='sh'){closeSheet();return}const el=e.target.closest('[data-act]');if(el&&act[el.dataset.act])act[el.dataset.act](el.dataset.id,el)});
@@ -442,7 +526,13 @@ document.addEventListener('focusin',e=>{if(e.target.id==='qi')acUpdate()});
 document.addEventListener('focusout',e=>{if(e.target.id==='qi')setTimeout(()=>{if(document.activeElement.id!=='qi')acHide()},160)});
 document.addEventListener('mousedown',e=>{if(e.target.closest('.ac-it,.qchip'))e.preventDefault()});
 document.addEventListener('click',e=>{const it=e.target.closest('.ac-it');if(it)acPick(+it.dataset.i);if(e.target.id==='qi')acUpdate()});
+{const q=new URLSearchParams(location.search).get('sync');if(q&&cleanKey(q).length>=6){S.sync={key:cleanKey(q),on:true,asked:true};CL.ask=true;save();try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+addEventListener('online',()=>{if(S.sync.on&&!CL.unsubs.length)cloudStart();stat()});addEventListener('offline',stat);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL.t){clearTimeout(CL.t);doPush()}});
+{const mq=window.matchMedia&&matchMedia('(max-width:260px)');if(mq&&mq.addEventListener)mq.addEventListener('change',()=>render())}
 render();
+if(S.sync.on)cloudStart();
+if(!S.sync.asked&&!wOn())setTimeout(()=>{if(!S.sync.asked&&!wOn())syncSheet()},800);
 if(Date.now()-S.rates.ts>36e5)getRates(false);
 </script>
 </body>
